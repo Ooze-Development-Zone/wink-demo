@@ -58,8 +58,17 @@
         #boot .bar i { width: 60%; }
         #boot .tips span:first-child { opacity: 1; }
       }
+      /* the device's picture (public/poster.webp, made by scripts/make-posters.mjs) shows at
+         once, before any JavaScript, in place of the goo; the 3D replaces it when it's in */
+      #boot .poster { display: block; width: auto; height: min(46vh, 380px); max-width: 80vw; object-fit: contain; margin-bottom: 6px; }
+      #boot .poster + svg { display: none; }
+      /* ?still: only the 3D, no controls (scripts/make-posters.mjs takes the picture) */
+      html.still #boot { display: none; }
+      html.still body * { visibility: hidden; }
+      html.still canvas { visibility: visible; background: #ececef; }
     </style>
-    <script type="module" crossorigin src="./assets/index-BKVec4D3.js"></script>
+    <script>if (/[?&]still\b/.test(location.search)) document.documentElement.classList.add('still')</script>
+    <script type="module" crossorigin src="./assets/index-CajOydno.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-COe-Nr6e.css">
   </head>
   <body>
@@ -138,6 +147,7 @@
 </script>
     <div id="boot" role="status" aria-label="Loading the Wink Pen Light">
       <div class="card">
+        <img class="poster" src="poster.webp" alt="" onerror="this.remove()" />
         <svg viewBox="0 0 128 128" aria-hidden="true">
           <defs>
             <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" /><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" /></filter>
